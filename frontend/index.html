@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predict · Breast Cancer Prediction Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="notice" role="note"><strong>Educational demo — not a medical device.</strong> It cannot diagnose anything. For any health concern, see a qualified clinician.</div>
+  <header class="top"><a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Nucleus Lab</a>
+    <nav aria-label="Main"><a href="/" aria-current="page">Predict</a><a href="/history">History</a><a href="/about">About the model</a></nav>
+  </header>
+  <main>
+    <div class="pagehead"><h1>Can a model read cell measurements?</h1>
+      <p class="lead">Load one of the held-out test cases from the Wisconsin Breast Cancer dataset, or type your own 30 measurements. The model returns a probability, how sure it is, and which measurements drove the result.</p>
+    </div>
+    <div class="grid2">
+      <section class="panel stack"><div><h2>Input</h2><p class="muted small" style="margin-top:4px">Samples come only from cases the model never trained on.</p></div>
+        <div class="row"><select id="sample" aria-label="Test sample"><option value="">Choose a test sample…</option></select><button class="ghost" id="load">Load</button><button class="ghost" id="random">Random</button></div>
+        <div id="groups" class="stack"></div>
+        <div class="row"><button class="ghost" id="fillAvg">Fill with dataset averages</button><button class="ghost" id="reset">Clear</button><span class="muted small" id="filled"></span></div>
+        <button class="wide" id="analyze">Analyze</button>
+      </section>
+      <aside class="panel" id="resultPanel" aria-live="polite"><div class="placeholder" id="placeholder">Your result will appear here.</div><div id="result" hidden></div></aside>
+    </div>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/common.js"></script><script src="/static/predict.js"></script>
+</body></html>
