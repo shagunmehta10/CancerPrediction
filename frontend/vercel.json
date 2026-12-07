@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://cancerprediction-api.onrender.com/api/:path*" },
+    { "source": "/health", "destination": "https://cancerprediction-api.onrender.com/health" },
+    { "source": "/history", "destination": "/history.html" },
+    { "source": "/about", "destination": "/about.html" }
+  ]
+}
