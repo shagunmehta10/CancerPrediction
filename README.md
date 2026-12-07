@@ -35,3 +35,18 @@ Works on Render / Railway / Fly with the Dockerfile; mount a volume at `/app/ins
 
 ## Honest note
 Test accuracy ≈ 96.5 %, but 3 of 42 malignant test cases were missed (sensitivity ≈ 92.9 %). 114 test cases is a small sample, so these numbers have wide error bars.
+
+
+## Free deployment (Render + Vercel)
+
+This repository is split into two deployable parts:
+
+- **Frontend (Vercel):** the static HTML/CSS/JavaScript app in `frontend/`. Configure the Vercel project's Root Directory as `frontend`.
+- **Backend (Render):** the Flask API at the repository root, built with the included Dockerfile. The Vercel rewrites in `frontend/vercel.json` forward `/api/*` to the Render service.
+
+Live services:
+- Frontend: https://cancer-prediction-frontend-eight.vercel.app
+- Backend: https://cancerprediction-api.onrender.com
+- Backend health: https://cancerprediction-api.onrender.com/health
+
+The Render Free filesystem is ephemeral. Prediction history in SQLite may be lost when the service is replaced or redeployed. Use a persistent database for durable shared history. This application is an educational demonstration only and must not be used for diagnosis or medical decisions.
