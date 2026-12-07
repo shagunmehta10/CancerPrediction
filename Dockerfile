@@ -6,4 +6,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 RUN python train_model.py
 EXPOSE 8000
-CMD ["sh", "-c", "gunicorn -b 0.0.0.0:${PORT} -w 2 app:app"]
+CMD ["sh", "-c", "gunicorn -b 0.0.0.0:${PORT} -w 1 app:app"]
