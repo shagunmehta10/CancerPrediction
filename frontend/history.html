@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History · Breast Cancer Prediction Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="notice" role="note"><strong>Educational demo — not a medical device.</strong> It cannot diagnose anything. For any health concern, see a qualified clinician.</div>
+<header class="top"><a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Nucleus Lab</a><nav aria-label="Main"><a href="/">Predict</a><a href="/history" aria-current="page">History</a><a href="/about">About the model</a></nav></header>
+<main><div class="pagehead"><h1>Prediction history</h1><p class="lead">Every analysis is stored in the app database. When a sample comes unedited from the dataset, its true label is stored too, so you can see where the model is right or wrong.</p></div>
+<div class="tiles" id="tiles"></div><section class="panel"><div class="row" style="justify-content:space-between"><h2>Runs</h2><div class="row"><button class="ghost" id="csv">Export CSV</button><button class="danger" id="clear">Clear all</button></div></div>
+<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Time</th><th>Input</th><th>Result</th><th>P(malignant)</th><th>Dataset label</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
+<div id="toast" role="status" aria-live="polite"></div><script src="/static/common.js"></script><script src="/static/history.js"></script>
+</body></html>
