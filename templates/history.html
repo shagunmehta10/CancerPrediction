@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="pagehead"><h1>Prediction history</h1><p class="lead">Every analysis is stored in a local SQLite database. When a sample comes unedited from the dataset, its true label is stored too, so you can see where the model is right or wrong.</p></div>
+<div class="tiles" id="tiles"></div>
+<section class="panel">
+  <div class="row" style="justify-content:space-between"><h2>Runs</h2>
+    <div class="row"><button class="ghost" id="csv">Export CSV</button><button class="danger" id="clear">Clear all</button></div></div>
+  <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Time</th><th>Input</th><th>Result</th><th>P(malignant)</th><th>Dataset label</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='history.js') }}"></script>{% endblock %}

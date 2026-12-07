@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="pagehead">
+  <h1>Can a model read cell measurements?</h1>
+  <p class="lead">Load one of the held-out test cases from the Wisconsin Breast Cancer dataset, or type your own 30 measurements. The model returns a probability, how sure it is, and which measurements drove the result.</p>
+</div>
+<div class="grid2">
+  <section class="panel stack">
+    <div>
+      <h2>Input</h2>
+      <p class="muted small" style="margin-top:4px">Samples come only from cases the model never trained on.</p>
+    </div>
+    <div class="row">
+      <select id="sample" aria-label="Test sample"><option value="">Choose a test sample…</option></select>
+      <button class="ghost" id="load">Load</button>
+      <button class="ghost" id="random">Random</button>
+    </div>
+    <div id="groups" class="stack"></div>
+    <div class="row">
+      <button class="ghost" id="fillAvg">Fill with dataset averages</button>
+      <button class="ghost" id="reset">Clear</button>
+      <span class="muted small" id="filled"></span>
+    </div>
+    <button class="wide" id="analyze">Analyze</button>
+  </section>
+  <aside class="panel" id="resultPanel" aria-live="polite">
+    <div class="placeholder" id="placeholder">Your result will appear here.</div>
+    <div id="result" hidden></div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='predict.js') }}"></script>{% endblock %}

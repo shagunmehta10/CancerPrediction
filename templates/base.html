@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Predict{% endblock %} · Breast Cancer Prediction Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="notice" role="note"><strong>Educational demo — not a medical device.</strong> It cannot diagnose anything. For any health concern, see a qualified clinician.</div>
+  <header class="top">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Nucleus Lab</a>
+    <nav aria-label="Main">
+      <a href="/" {% if page == 'predict' %}aria-current="page"{% endif %}>Predict</a>
+      <a href="/history" {% if page == 'history' %}aria-current="page"{% endif %}>History</a>
+      <a href="/about" {% if page == 'about' %}aria-current="page"{% endif %}>About the model</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

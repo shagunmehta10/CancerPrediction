@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}About the model{% endblock %}
+{% block content %}
+<div class="pagehead"><h1>About the model</h1><p class="lead">What it is, how well it really does on unseen data, and where it should not be trusted.</p></div>
+<div class="tiles" id="tiles"></div>
+<div class="grid2">
+  <section class="panel">
+    <h2>Confusion matrix (114 unseen cases)</h2>
+    <div class="cm" id="cm"></div>
+    <p class="muted small" style="margin-top:12px" id="cmNote"></p>
+  </section>
+  <aside class="panel">
+    <h2>How it works</h2>
+    <ul class="plain">
+      <li>Data: Wisconsin Diagnostic Breast Cancer set — 569 cases, 30 measurements of cell nuclei computed from digitised fine-needle-aspirate images (not the images themselves).</li>
+      <li>Model: standardise the 30 numbers, then logistic regression. It is simple on purpose, so every result can be explained exactly.</li>
+      <li>Evaluation: 80 % trained on, 20 % held back and never seen. Accuracy is also checked with 5-fold cross-validation.</li>
+      <li>Samples on the Predict page are drawn only from the held-back 20 %.</li>
+    </ul>
+  </aside>
+</div>
+<section class="panel">
+  <h2>Limits you should know</h2>
+  <ul class="plain">
+    <li>One hospital, 569 cases, 1990s data. Nothing here shows it works on other populations, scanners or staining.</li>
+    <li>It starts from measurements a pathologist's software already extracted — it does not look at images or patients.</li>
+    <li>It misses some cancers. In the held-out test, <b id="fnTxt">a few</b> malignant cases were labelled benign. A real screening tool would be tuned to avoid that.</li>
+    <li>Probabilities from small datasets are rough. Treat anything between 35 % and 65 % as "unsure".</li>
+    <li>Not validated, regulated or intended for medical use.</li>
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='about.js') }}"></script>{% endblock %}
